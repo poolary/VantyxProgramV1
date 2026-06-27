@@ -1,0 +1,123 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "ECommerce",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/v1/user": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Roles": {
+        "enum": [
+          "Cliente",
+          "Junior",
+          "Pleno",
+          "Senior",
+          "Lead",
+          "Manager",
+          "Diretor",
+          "CLevel"
+        ],
+        "type": "string"
+      },
+      "UserDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "boolean"
+          },
+          "statusTexto": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "nome": {
+            "type": "string",
+            "nullable": true
+          },
+          "sobrenome": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          },
+          "dataDeAniversario": {
+            "type": "string",
+            "format": "date"
+          },
+          "tipoDoUser": {
+            "$ref": "#/components/schemas/UserType"
+          },
+          "statusUser": {
+            "$ref": "#/components/schemas/UserStatus"
+          },
+          "roles": {
+            "$ref": "#/components/schemas/Roles"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserStatus": {
+        "enum": [
+          "Active",
+          "Ausente",
+          "Suspended",
+          "Banned"
+        ],
+        "type": "string"
+      },
+      "UserType": {
+        "enum": [
+          "Customer",
+          "Developer",
+          "Management"
+        ],
+        "type": "string"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "User"
+    }
+  ]
+}

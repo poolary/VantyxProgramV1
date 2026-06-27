@@ -1,0 +1,18 @@
+[
+  {
+    "ContainingType": "ECommerce.Controller.UserController",
+    "Method": "RegisterUsu\u00E1rioNovo",
+    "RelativePath": "api/v1/user",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ECommerce.Dto.UserDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
