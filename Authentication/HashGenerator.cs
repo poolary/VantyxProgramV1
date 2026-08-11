@@ -1,22 +1,20 @@
 ﻿using ECommerce.Dto;
-using ECommerce.Model;
 using Konscious.Security.Cryptography;
 using Microsoft.AspNetCore.Identity;
 using System;
 using System.Security.Cryptography;
 using System.Text;
 using DotNetEnv;
+using ECommerce.Model.Identity;
 
 namespace ECommerce.Authentication
 {
-    public class HashGenerator
+    public interface IHashGenerator
     {
-        public readonly UserEntity _user;
-        public UserDto _dto;
-        public HashGenerator(UserEntity user, UserDto dto) 
-        {
-            _user = user; _dto = dto;
-        }
+        public string HashPassword(string Password, out byte[] salt, Guid uid);
+    }
+    public class HashGenerator : IHashGenerator
+    {
         public HashGenerator() { }
         //private byte[] K_SECRET = Encoding.UTF8.GetBytes(Environment.GetEnvironmentVariable("KNOWN_SECRET"));
         private readonly static string KNOWN_SECRET = Environment.GetEnvironmentVariable ("KNOWN_SECRET");
@@ -29,7 +27,7 @@ namespace ECommerce.Authentication
                 { rng.GetBytes(buffer); }
                 return buffer;
             }
-            public  string HashPassword(string Password, out byte[] salt, Guid uid)
+            public string HashPassword(string Password, out byte[] salt, Guid uid)
             {
             
             salt = CreateSalt();

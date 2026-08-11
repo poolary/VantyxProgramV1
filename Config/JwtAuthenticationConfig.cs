@@ -5,10 +5,10 @@ using DotNetEnv;
 
 namespace ECommerce.Config
 {
-    public class JwtAuthenticationConfig
+    public class JwtAuthenticationConfig(IConfiguration configuration)
     {
         private readonly static string JwtAuthPassword = Environment.GetEnvironmentVariable("K_TOKEN");
-        private readonly IConfiguration _configuration;
+        private readonly IConfiguration _configuration = configuration;
         public void ConfigureService(IServiceCollection service, IConfiguration configuration)
         {
             service.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer( options =>

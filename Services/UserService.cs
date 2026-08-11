@@ -1,42 +1,28 @@
 ﻿using ECommerce.Authentication;
 using ECommerce.Dto;
-using ECommerce.Model;
+using ECommerce.Model.Identity;
 using FluentValidation;
+using System.ComponentModel.DataAnnotations;
+using ECommerce.Enums;
+using ECommerce.Data;
+using Microsoft.EntityFrameworkCore;
+using ECommerce.Repository;
+using System.Runtime.CompilerServices;
 
-namespace ECommerce.Services
+namespace ECommerce.Services;
+
+public class UserService(UserRepository repository)
 {
-    public class UserService
-    {
-        private IValidator<UserDto> _validate;
-        private HashGenerator _hash;
-        private UserEntity _user;
-        public UserService(IValidator<UserDto> validate, HashGenerator hash)
-        { _validate = validate; _hash = hash; }
 
-        public async Task<UserEntity> RegisterYourAccount(UserDto dto) 
-        {
-            var validacao = await _validate.ValidateAsync(dto);
-            if (!validacao.IsValid)
-            {
-                throw new ValidationException(validacao.Errors);
-            }
-            Guid uid = Guid.NewGuid();
-            var generatedHash = _hash.HashPassword(dto.Password, out byte[] salt, uid);
-            _user = new(
-                uid,
-                dto.Nome,
-                dto.Sobrenome,
-                dto.Email,
-                generatedHash,
-                dto.Status,
-                dto.StatusUser,
-                dto.StatusTexto,
-                dto.DataDeAniversario,
-                dto.TipoDoUser,
-                dto.roles
-                        );
-
-            return _user;
-        }
-    }
+    public async Task<List<UserEntityModel>> GetAllAsync() 
+        => await repository.GetAllAsync();
+    public async Task<UserEntityModel> GetByIdAsync(Guid Id) 
+        => await repository.GeByIdAsync(Id);
+    public async Task<AccountModel> GetByUserName(String UserName)
+        => await repository.GetByUserNameAsync(UserName);
+    public async Task<UserEntityModel> GetByBirth(DateOnly BirthDate)
+        => await repository.GetByBirthdayAsync();
+    public async Task<AccountModel> GetByEmail(string Email)
+        => await repository.GetByEmail(Email);
 }
+

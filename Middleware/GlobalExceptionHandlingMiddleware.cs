@@ -7,37 +7,31 @@ using System.Text;
 using System.Text.Json;
 
 
-namespace ECommerce.Middleware
-{
-    public class GlobalExceptionHandlingMiddleware
-    {
-        private readonly RequestDelegate _next;
-        private readonly ILogger<GlobalExceptionHandlingMiddleware> _logger;
-        //public GlobalExceptionHandlingMiddleware(RequestDelegate next, ILogger<GlobalExceptionHandlingMiddleware> logger) => _next = next;
-        public GlobalExceptionHandlingMiddleware(RequestDelegate next, ILogger<GlobalExceptionHandlingMiddleware> logger) { _next = next; _logger = logger; }
+namespace ECommerce.Middleware;
 
+    public class GlobalExceptionHandlingMiddleware(RequestDelegate next, ILogger<GlobalExceptionHandlingMiddleware> logger)
+    {
         public async Task InvokeAsync(HttpContext context)
         {
-
             try
             {
-                await _next(context);
+                await next(context);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, ex.Message);
+                logger.LogError(ex, ex.Message);
                 context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
 
                 ProblemDetails problemDetails = new()
                 {
                     Status = (int)HttpStatusCode.InternalServerError,
-                    Type = "Server Error",
-                    Title = "Server_Error",
-                    Detail = "An server error has occured."
+                    Type = "https://httpstatuses.com/500",
+                    Title = "Internal_Server_Error",
+                    Detail = "An unexpected server error occurred."
                 };
-                context.Response.ContentType = "application/json";
+                context.Response.ContentType = "application/problem+json";
                 await context.Response.WriteAsJsonAsync(problemDetails);
             }
         }
     }
-}
+

@@ -1,32 +1,30 @@
 ﻿using ECommerce.Authentication;
-using ECommerce.Database;
+using ECommerce.Data;
 using ECommerce.Dto;
 using ECommerce.Model;
+using ECommerce.Model.Identity;
+using ECommerce.Repository;
 using ECommerce.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Pomelo.EntityFrameworkCore.MySql;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace ECommerce.Controller
+namespace ECommerce.Controller;
+
+[ApiController]
+[Route("api/v1/user/")]
+public class UserController(UserRepository userRepository) : ControllerBase    //SERÁ USADO SOMENTE PARA CRUD
 {
-    [ApiController]
-    [Route("api/v1/user")]
-    public class UserController(UserService service, TokenGenerator tokenGenerator) : ControllerBase
-    {
-        private readonly UserService _service = service;
-        private TokenGenerator _tokenGenerator = tokenGenerator;
-
-        [HttpPost]
-        public async Task<IActionResult> RegisterUsuárioNovo([FromBody]UserDto dto) 
-        {
-            var result = await _service.RegisterYourAccount(dto);
-            var tk = _tokenGenerator.GeneratorToken(result);
-
-            return Ok(new { User = result, Token = tk});
-        }
-    }
+    //GET/Me        <= SUAS INFORMAÇÕES ( EU )
+    //Get/{Id}      <= pessoa especifica
+    //Get           <= retorna geral
+    [HttpGet]
+    public async Task<ActionResult<dynamic>> GetAllAsync() => await userRepository.GetAllAsync();
+    
 }
+
